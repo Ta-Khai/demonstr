@@ -1,0 +1,12 @@
+{
+  "minimum_samples": 24000,
+  "minimum_duration_s": 7.5,
+  "norm_min_g": 0.85,
+  "norm_max_g": 1.15,
+  "max_read_gap_us": 20000,
+  "max_axis_std_g": 0.08,
+  "max_segment_angle_deg": 2.0,
+  "max_segment_mean_span_g": 0.04,
+  "segments": 4,
+  "rationale": "Provisional stationary acceptance: accommodates observed static noise ~0.02-0.04g; rejects gross movement; not metrological calibration"
+}

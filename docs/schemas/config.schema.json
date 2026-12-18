@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bearing-diagnostics:config:1",
+  "title": "Bearing Diagnostics configuration v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/device"
+    },
+    {
+      "$ref": "#/$defs/features"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    }
+  ],
+  "$defs": {
+    "device": {
+      "type": "object",
+      "required": [
+        "name",
+        "protocol",
+        "port",
+        "baud",
+        "columns",
+        "timestamp_unit",
+        "timestamp_bits",
+        "timestamp_semantics",
+        "axis",
+        "raw_to_g",
+        "range_g",
+        "declared_odr_hz",
+        "verified_new_sample_rate_hz",
+        "verification",
+        "gap_us",
+        "timeout_s",
+        "scale_status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "protocol": {
+          "enum": [
+            "legacy_csv_v1",
+            "bd_binary_v2"
+          ]
+        },
+        "port": {
+          "type": "string"
+        },
+        "baud": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "object",
+          "required": [
+            "timestamp",
+            "x",
+            "y",
+            "z"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "timestamp_unit": {
+          "const": "us"
+        },
+        "timestamp_bits": {
+          "enum": [
+            32,
+            64
+          ]
+        },
+        "timestamp_semantics": {
+          "type": "string"
+        },
+        "axis": {
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ]
+        },
+        "raw_to_g": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "range_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "declared_odr_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "verified_new_sample_rate_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "verification": {
+          "type": "string"
+        },
+        "scale_status": {
+          "type": "string"
+        },
+        "gap_us": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "protocol": {
+                "const": "legacy_csv_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "timestamp_bits": {
+                "const": 32
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "timestamp_bits": {
+                "const": 64
+              }
+            }
+          }
+        }
+      ]
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "provenance",
+        "window",
+        "stride",
+        "image_size",
+        "channel_order",
+        "normalization",
+        "paa",
+        "resize",
+        "training_fs_hz",
+        "cwt"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "window": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "stride": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "image_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "channel_order": {
+          "enum": [
+            [
+              "gasf",
+              "cwt"
+            ],
+            [
+              "gasf",
+              "gadf",
+              "cwt"
+            ],
+            [
+              "gadf"
+            ],
+            [
+              "raw1d"
+            ]
+          ]
+        },
+        "normalization": {
+          "const": "per_window_minmax_-1_1"
+        },
+        "paa": {
+          "const": "floor_linspace_nonoverlap"
+        },
+        "resize": {
+          "const": "bilinear_align_corners_false"
+        },
+        "training_fs_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cwt": {
+          "type": "object",
+          "required": [
+            "wavelet",
+            "scales",
+            "min_scale",
+            "max_scale",
+            "scale_spacing",
+            "method",
+            "normalization"
+          ],
+          "properties": {
+            "wavelet": {
+              "type": "string"
+            },
+            "scales": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "min_scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max_scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "scale_spacing": {
+              "enum": [
+                "geometric",
+                "linear"
+              ]
+            },
+            "method": {
+              "enum": [
+                "fft",
+                "conv"
+              ]
+            },
+            "normalization": {
+              "enum": [
+                "minmax",
+                "max"
+              ]
+            }
+          }
+        }
+      },
+      "$comment": "Runtime additionally requires stride <= window, image_size <= window and min_scale <= max_scale."
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "checkpoint",
+        "sha256",
+        "architecture",
+        "label_order",
+        "labels_confirmed",
+        "source_revision",
+        "provenance",
+        "domain_validation",
+        "feature_config",
+        "backend",
+        "dropout",
+        "input_type"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "architecture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_order": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "labels_confirmed": {
+          "const": true
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_validation": {
+          "const": "unvalidated"
+        },
+        "feature_config": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backend": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "auto"
+          ]
+        },
+        "dropout": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "input_type": {
+          "enum": [
+            "gasf_cwt",
+            "gasf_gadf_cwt",
+            "gadf",
+            "raw1d"
+          ]
+        },
+        "training_revision_status": {
+          "enum": [
+            "unknown",
+            "confirmed"
+          ]
+        },
+        "reviewed_implementation_revision": {
+          "type": "string"
+        }
+      },
+      "$comment": "The intentionally incomplete example is not a valid runnable manifest. Runtime additionally verifies actual hash, supported architecture, exact features and tensor state."
+    }
+  }
+}

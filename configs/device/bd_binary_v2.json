@@ -1,0 +1,19 @@
+{
+  "name": "ADXL345 / ESP32 FIFO v2 (requires verified wiring)",
+  "protocol": "bd_binary_v2",
+  "port": "",
+  "baud": 921600,
+  "columns": {"timestamp": 0, "x": 1, "y": 2, "z": 3},
+  "timestamp_unit": "us",
+  "timestamp_semantics": "FIFO register read time, NOT sensor sample time",
+  "timestamp_bits": 64,
+  "axis": "x",
+  "raw_to_g": 0.0039,
+  "range_g": 16.0,
+  "declared_odr_hz": 3200,
+  "verified_new_sample_rate_hz": null,
+  "verification": "unknown",
+  "gap_us": 20000,
+  "timeout_s": 3.0,
+  "scale_status": "nominal full-resolution scale; not calibrated"
+}

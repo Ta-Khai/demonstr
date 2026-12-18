@@ -1,0 +1,434 @@
+{
+  "created_utc": "2026-12-16T18:33:28.765250+00:00",
+  "host": "pc-cua-du",
+  "source_revision_note": "Current checkout HEAD recorded in inventory; historical per-run revision unconfirmed.",
+  "bundles": [
+    {
+      "selection": {
+        "model": "ResNet18",
+        "exp": "EXP0018",
+        "seed": 44,
+        "mean_macro_f1_percent": 67.13885922007549,
+        "lead_over_runner_up_points": 9.974234835698688,
+        "remote_checkpoint": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/models/EXP0018_gasf_cwt-resnet18_file_level_seed44.pth",
+        "remote_config": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/models/EXP0018_gasf_cwt-resnet18_file_level_seed44_config.yaml"
+      },
+      "files": [
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/models/EXP0018_gasf_cwt-resnet18_file_level_seed44.pth",
+          "relative_path": "EXP0018_gasf_cwt-resnet18_file_level_seed44.pth",
+          "bytes": 44786870,
+          "sha256": "a6beb13b39d55c4b0b543d35e37143069e4647dcebbbb31b66347051332b35af",
+          "local_path": "EXP0018_ResNet18_seed44\\EXP0018_gasf_cwt-resnet18_file_level_seed44.pth",
+          "local_sha256": "a6beb13b39d55c4b0b543d35e37143069e4647dcebbbb31b66347051332b35af"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/models/EXP0018_gasf_cwt-resnet18_file_level_seed44_config.yaml",
+          "relative_path": "EXP0018_gasf_cwt-resnet18_file_level_seed44_config.yaml",
+          "bytes": 1744,
+          "sha256": "941dd38fe38f98ee7f8775d2859136a27755336edc9b40198058eb8ce435b2b8",
+          "local_path": "EXP0018_ResNet18_seed44\\EXP0018_gasf_cwt-resnet18_file_level_seed44_config.yaml",
+          "local_sha256": "941dd38fe38f98ee7f8775d2859136a27755336edc9b40198058eb8ce435b2b8"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/config.yaml",
+          "relative_path": "reports/config.yaml",
+          "bytes": 1744,
+          "sha256": "941dd38fe38f98ee7f8775d2859136a27755336edc9b40198058eb8ce435b2b8",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\config.yaml",
+          "local_sha256": "941dd38fe38f98ee7f8775d2859136a27755336edc9b40198058eb8ce435b2b8"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/detailed_metrics.json",
+          "relative_path": "reports/detailed_metrics.json",
+          "bytes": 1051,
+          "sha256": "39c05eb09524ea7b10fda8d635a4387ac13c58f15a20bc5bc5f96181e85ed08d",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\detailed_metrics.json",
+          "local_sha256": "39c05eb09524ea7b10fda8d635a4387ac13c58f15a20bc5bc5f96181e85ed08d"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/logs/evaluation.log",
+          "relative_path": "reports/logs/evaluation.log",
+          "bytes": 3584,
+          "sha256": "75e039730e934b1cc49d1ebea59ef462429aea4e988daf31d061c6f87c359dd9",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\logs\\evaluation.log",
+          "local_sha256": "75e039730e934b1cc49d1ebea59ef462429aea4e988daf31d061c6f87c359dd9"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/logs/training.log",
+          "relative_path": "reports/logs/training.log",
+          "bytes": 10533,
+          "sha256": "9a8cc0fcf379ba1205bea435d621a19e653c0efd6711ae73a30ea014c35682ff",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\logs\\training.log",
+          "local_sha256": "9a8cc0fcf379ba1205bea435d621a19e653c0efd6711ae73a30ea014c35682ff"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/summary_metrics.csv",
+          "relative_path": "reports/summary_metrics.csv",
+          "bytes": 536,
+          "sha256": "9bdee50b749af0812e9f89cb7eacc5c42477b1cee0e43a05d70af7b6e170dda9",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\summary_metrics.csv",
+          "local_sha256": "9bdee50b749af0812e9f89cb7eacc5c42477b1cee0e43a05d70af7b6e170dda9"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/val_detailed_metrics.json",
+          "relative_path": "reports/val_detailed_metrics.json",
+          "bytes": 1389,
+          "sha256": "09f55c97841049466a3967fe3443dfdcd5b32f6bda78cb5249a8ff7bad49c858",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\val_detailed_metrics.json",
+          "local_sha256": "09f55c97841049466a3967fe3443dfdcd5b32f6bda78cb5249a8ff7bad49c858"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Thực nghiêm cuối/E1/results/EXP0018/val_summary_metrics.csv",
+          "relative_path": "reports/val_summary_metrics.csv",
+          "bytes": 532,
+          "sha256": "f62ace286768ad40574493f5eac338ceaa316c80be1f126d3c277fd3d0be3af0",
+          "local_path": "EXP0018_ResNet18_seed44\\reports\\val_summary_metrics.csv",
+          "local_sha256": "f62ace286768ad40574493f5eac338ceaa316c80be1f126d3c277fd3d0be3af0"
+        }
+      ]
+    },
+    {
+      "selection": {
+        "model": "ResNet18-SE",
+        "exp": "EXP0054",
+        "seed": 44,
+        "mean_macro_f1_percent": 90.18032024827279,
+        "lead_over_runner_up_points": 2.281369792725414,
+        "remote_checkpoint": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0054_gasf_cwt-resnet18-se_file_level_seed44.pth",
+        "remote_config": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0054_gasf_cwt-resnet18-se_file_level_seed44_config.yaml"
+      },
+      "files": [
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0054_gasf_cwt-resnet18-se_file_level_seed44.pth",
+          "relative_path": "EXP0054_gasf_cwt-resnet18-se_file_level_seed44.pth",
+          "bytes": 44922244,
+          "sha256": "332ab2a7f52f8718f8f3645d4fc2a3b9aa69d4e80d60eb7f60f68e9fa18ebe19",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\EXP0054_gasf_cwt-resnet18-se_file_level_seed44.pth",
+          "local_sha256": "332ab2a7f52f8718f8f3645d4fc2a3b9aa69d4e80d60eb7f60f68e9fa18ebe19"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0054_gasf_cwt-resnet18-se_file_level_seed44_config.yaml",
+          "relative_path": "EXP0054_gasf_cwt-resnet18-se_file_level_seed44_config.yaml",
+          "bytes": 2038,
+          "sha256": "5ea0b07dd673dcbc77a03d172720444c5ebc01fc3e50165120fb2c347ca5a90c",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\EXP0054_gasf_cwt-resnet18-se_file_level_seed44_config.yaml",
+          "local_sha256": "5ea0b07dd673dcbc77a03d172720444c5ebc01fc3e50165120fb2c347ca5a90c"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/config.yaml",
+          "relative_path": "reports/config.yaml",
+          "bytes": 2038,
+          "sha256": "5ea0b07dd673dcbc77a03d172720444c5ebc01fc3e50165120fb2c347ca5a90c",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\config.yaml",
+          "local_sha256": "5ea0b07dd673dcbc77a03d172720444c5ebc01fc3e50165120fb2c347ca5a90c"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/detailed_metrics.json",
+          "relative_path": "reports/detailed_metrics.json",
+          "bytes": 1049,
+          "sha256": "cf3f9fc6daca163ec1e969a82fd65ddfd66f71a95ceb0036c75c3526c8296738",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\detailed_metrics.json",
+          "local_sha256": "cf3f9fc6daca163ec1e969a82fd65ddfd66f71a95ceb0036c75c3526c8296738"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/logs/evaluation.log",
+          "relative_path": "reports/logs/evaluation.log",
+          "bytes": 3618,
+          "sha256": "3c55cd0d92f023a0e39fd714781c4c8e56c0b1eaa614de0db80a048340f06efa",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\logs\\evaluation.log",
+          "local_sha256": "3c55cd0d92f023a0e39fd714781c4c8e56c0b1eaa614de0db80a048340f06efa"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/logs/training.log",
+          "relative_path": "reports/logs/training.log",
+          "bytes": 10057,
+          "sha256": "f2846047eab63312148a7edf0fe9b4cf0567894add867d0764fc6cb8ccc09313",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\logs\\training.log",
+          "local_sha256": "f2846047eab63312148a7edf0fe9b4cf0567894add867d0764fc6cb8ccc09313"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/summary_metrics.csv",
+          "relative_path": "reports/summary_metrics.csv",
+          "bytes": 534,
+          "sha256": "b003f30c3e14881efa4ed7260803d3efbda8a743e80ad178affd5ead591aa0dc",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\summary_metrics.csv",
+          "local_sha256": "b003f30c3e14881efa4ed7260803d3efbda8a743e80ad178affd5ead591aa0dc"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/val_detailed_metrics.json",
+          "relative_path": "reports/val_detailed_metrics.json",
+          "bytes": 1411,
+          "sha256": "ef5feb7279a3f1926fdf0da0aadc7418c218282d12328ac875ddd98bf77b5807",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\val_detailed_metrics.json",
+          "local_sha256": "ef5feb7279a3f1926fdf0da0aadc7418c218282d12328ac875ddd98bf77b5807"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0054/val_summary_metrics.csv",
+          "relative_path": "reports/val_summary_metrics.csv",
+          "bytes": 473,
+          "sha256": "c4617f5bbd123fcbff9ab2e2e2d954189aad29e774f018f5e7de0aa17ec4d214",
+          "local_path": "EXP0054_ResNet18-SE_seed44\\reports\\val_summary_metrics.csv",
+          "local_sha256": "c4617f5bbd123fcbff9ab2e2e2d954189aad29e774f018f5e7de0aa17ec4d214"
+        }
+      ]
+    },
+    {
+      "selection": {
+        "model": "Zhou-CNN-ViT",
+        "exp": "EXP0058",
+        "seed": 42,
+        "mean_macro_f1_percent": 45.48870021474195,
+        "lead_over_runner_up_points": null,
+        "remote_checkpoint": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+        "remote_config": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0058_gadf-zhou-cnn-vit_file_level_seed42_config.yaml"
+      },
+      "files": [
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+          "relative_path": "EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+          "bytes": 546750320,
+          "sha256": "5638240946ecae92526c2d6072a2610519e5102771e9da42b41454119ba55bf1",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+          "local_sha256": "5638240946ecae92526c2d6072a2610519e5102771e9da42b41454119ba55bf1"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0058_gadf-zhou-cnn-vit_file_level_seed42_config.yaml",
+          "relative_path": "EXP0058_gadf-zhou-cnn-vit_file_level_seed42_config.yaml",
+          "bytes": 1744,
+          "sha256": "33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\EXP0058_gadf-zhou-cnn-vit_file_level_seed42_config.yaml",
+          "local_sha256": "33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/config.yaml",
+          "relative_path": "reports/config.yaml",
+          "bytes": 1744,
+          "sha256": "33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\config.yaml",
+          "local_sha256": "33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/detailed_metrics.json",
+          "relative_path": "reports/detailed_metrics.json",
+          "bytes": 1056,
+          "sha256": "c99793d7c60f5f295ed3fac18c045adcb53415591f12771b54ad2627ef6b1686",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\detailed_metrics.json",
+          "local_sha256": "c99793d7c60f5f295ed3fac18c045adcb53415591f12771b54ad2627ef6b1686"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/logs/evaluation.log",
+          "relative_path": "reports/logs/evaluation.log",
+          "bytes": 3598,
+          "sha256": "8c3fed8d0c752cdffc51ad34f2ae97e677f5c7c5c483411909a990c67dbf2a41",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\logs\\evaluation.log",
+          "local_sha256": "8c3fed8d0c752cdffc51ad34f2ae97e677f5c7c5c483411909a990c67dbf2a41"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/logs/training.log",
+          "relative_path": "reports/logs/training.log",
+          "bytes": 8650,
+          "sha256": "f9be1e86a388d51058104457459edb5ef51a17884692bd95832d38a97f9f1a48",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\logs\\training.log",
+          "local_sha256": "f9be1e86a388d51058104457459edb5ef51a17884692bd95832d38a97f9f1a48"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/summary_metrics.csv",
+          "relative_path": "reports/summary_metrics.csv",
+          "bytes": 541,
+          "sha256": "b8e76f95e8c81d322c2b3be684b515cabf8e2fd869c83cb344e1df663e90ecc1",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\summary_metrics.csv",
+          "local_sha256": "b8e76f95e8c81d322c2b3be684b515cabf8e2fd869c83cb344e1df663e90ecc1"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/val_detailed_metrics.json",
+          "relative_path": "reports/val_detailed_metrics.json",
+          "bytes": 1480,
+          "sha256": "d43d29956490718b3c679d6e247eb6844b57f7c06549e7c2e9cf91282f5f09ce",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\val_detailed_metrics.json",
+          "local_sha256": "d43d29956490718b3c679d6e247eb6844b57f7c06549e7c2e9cf91282f5f09ce"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0058/val_summary_metrics.csv",
+          "relative_path": "reports/val_summary_metrics.csv",
+          "bytes": 542,
+          "sha256": "2bf4ab25f27ac1b09d3c87891abcc6682517a6b54e42a60838d1405b538f4443",
+          "local_path": "EXP0058_Zhou-CNN-ViT_seed42\\reports\\val_summary_metrics.csv",
+          "local_sha256": "2bf4ab25f27ac1b09d3c87891abcc6682517a6b54e42a60838d1405b538f4443"
+        }
+      ]
+    },
+    {
+      "selection": {
+        "model": "WDCNN",
+        "exp": "EXP0059",
+        "seed": 42,
+        "mean_macro_f1_percent": 59.21279556186608,
+        "lead_over_runner_up_points": 5.6703907364789075,
+        "remote_checkpoint": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+        "remote_config": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0059_raw1d-wdcnn_file_level_seed42_config.yaml"
+      },
+      "files": [
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+          "relative_path": "EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+          "bytes": 183410,
+          "sha256": "4005536a39dc76c83918207ac3dbee8c8ec39159f945fb434d5dbfa81a9299a5",
+          "local_path": "EXP0059_WDCNN_seed42\\EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+          "local_sha256": "4005536a39dc76c83918207ac3dbee8c8ec39159f945fb434d5dbfa81a9299a5"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0059_raw1d-wdcnn_file_level_seed42_config.yaml",
+          "relative_path": "EXP0059_raw1d-wdcnn_file_level_seed42_config.yaml",
+          "bytes": 1738,
+          "sha256": "d3774d1c12568802dfc4284dc5febf64ed05ad40dfaaaed4c7aa9d66ef88f6c8",
+          "local_path": "EXP0059_WDCNN_seed42\\EXP0059_raw1d-wdcnn_file_level_seed42_config.yaml",
+          "local_sha256": "d3774d1c12568802dfc4284dc5febf64ed05ad40dfaaaed4c7aa9d66ef88f6c8"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/config.yaml",
+          "relative_path": "reports/config.yaml",
+          "bytes": 1738,
+          "sha256": "d3774d1c12568802dfc4284dc5febf64ed05ad40dfaaaed4c7aa9d66ef88f6c8",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\config.yaml",
+          "local_sha256": "d3774d1c12568802dfc4284dc5febf64ed05ad40dfaaaed4c7aa9d66ef88f6c8"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/detailed_metrics.json",
+          "relative_path": "reports/detailed_metrics.json",
+          "bytes": 1050,
+          "sha256": "f852e46fd5da7d03c164984f38e7515cc9555f49db4e692e2d02ee7538d69a2f",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\detailed_metrics.json",
+          "local_sha256": "f852e46fd5da7d03c164984f38e7515cc9555f49db4e692e2d02ee7538d69a2f"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/logs/evaluation.log",
+          "relative_path": "reports/logs/evaluation.log",
+          "bytes": 3717,
+          "sha256": "bf36c78bf847c43dbdfee9effe6fb85a126a08cab833a7aeaaf2399cf6b442de",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\logs\\evaluation.log",
+          "local_sha256": "bf36c78bf847c43dbdfee9effe6fb85a126a08cab833a7aeaaf2399cf6b442de"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/logs/training.log",
+          "relative_path": "reports/logs/training.log",
+          "bytes": 18182,
+          "sha256": "8d99729b7bc25d0b277f6a72432fcfe0499c7624a333c7c660abc4fb6493acfb",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\logs\\training.log",
+          "local_sha256": "8d99729b7bc25d0b277f6a72432fcfe0499c7624a333c7c660abc4fb6493acfb"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/summary_metrics.csv",
+          "relative_path": "reports/summary_metrics.csv",
+          "bytes": 535,
+          "sha256": "6fa8424b1f41e0974ac2f38dc0447310b0adaf1c3456a982d65c9bded700d757",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\summary_metrics.csv",
+          "local_sha256": "6fa8424b1f41e0974ac2f38dc0447310b0adaf1c3456a982d65c9bded700d757"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/val_detailed_metrics.json",
+          "relative_path": "reports/val_detailed_metrics.json",
+          "bytes": 1476,
+          "sha256": "e92efccaca62f9e3dd84ac168190f6fe6901b3a9b3fc102912485a5aa9d2db15",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\val_detailed_metrics.json",
+          "local_sha256": "e92efccaca62f9e3dd84ac168190f6fe6901b3a9b3fc102912485a5aa9d2db15"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0059/val_summary_metrics.csv",
+          "relative_path": "reports/val_summary_metrics.csv",
+          "bytes": 537,
+          "sha256": "3d88bf39af9577cd2de8b1f7619e31899ecbea1c187bd808a62c657bf423d413",
+          "local_path": "EXP0059_WDCNN_seed42\\reports\\val_summary_metrics.csv",
+          "local_sha256": "3d88bf39af9577cd2de8b1f7619e31899ecbea1c187bd808a62c657bf423d413"
+        }
+      ]
+    },
+    {
+      "selection": {
+        "model": "Fca-ResNet34",
+        "exp": "EXP0063",
+        "seed": 43,
+        "mean_macro_f1_percent": 42.706655717353044,
+        "lead_over_runner_up_points": 4.38405084088901,
+        "remote_checkpoint": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+        "remote_config": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0063_gadf-fca-resnet34_file_level_seed43_config.yaml"
+      },
+      "files": [
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+          "relative_path": "EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+          "bytes": 91465878,
+          "sha256": "6df1b4f8135864a0e382f3ccd5b8579cecc9fc4f84e15e528cb5a86fa4bdfbec",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+          "local_sha256": "6df1b4f8135864a0e382f3ccd5b8579cecc9fc4f84e15e528cb5a86fa4bdfbec"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/models/EXP0063_gadf-fca-resnet34_file_level_seed43_config.yaml",
+          "relative_path": "EXP0063_gadf-fca-resnet34_file_level_seed43_config.yaml",
+          "bytes": 1743,
+          "sha256": "c47f89444662a355bbbc8ced6968db9f254ab360a707362a3faa22eda9a1ffbe",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\EXP0063_gadf-fca-resnet34_file_level_seed43_config.yaml",
+          "local_sha256": "c47f89444662a355bbbc8ced6968db9f254ab360a707362a3faa22eda9a1ffbe"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/config.yaml",
+          "relative_path": "reports/config.yaml",
+          "bytes": 1743,
+          "sha256": "c47f89444662a355bbbc8ced6968db9f254ab360a707362a3faa22eda9a1ffbe",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\config.yaml",
+          "local_sha256": "c47f89444662a355bbbc8ced6968db9f254ab360a707362a3faa22eda9a1ffbe"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/detailed_metrics.json",
+          "relative_path": "reports/detailed_metrics.json",
+          "bytes": 1054,
+          "sha256": "bf4c1c18ce9d37ccdd1b1a4b885a55368f923457deb28d55043a94448d3c4cdc",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\detailed_metrics.json",
+          "local_sha256": "bf4c1c18ce9d37ccdd1b1a4b885a55368f923457deb28d55043a94448d3c4cdc"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/logs/evaluation.log",
+          "relative_path": "reports/logs/evaluation.log",
+          "bytes": 3599,
+          "sha256": "5b6a0ad51b34a483821d4045348bbdb41554bb0956c00841fd6d928e9beb0ef5",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\logs\\evaluation.log",
+          "local_sha256": "5b6a0ad51b34a483821d4045348bbdb41554bb0956c00841fd6d928e9beb0ef5"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/logs/training.log",
+          "relative_path": "reports/logs/training.log",
+          "bytes": 10912,
+          "sha256": "f31f183982501eaaffe7b0667fe166e7123724422aeffeee7553c1d735e5e332",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\logs\\training.log",
+          "local_sha256": "f31f183982501eaaffe7b0667fe166e7123724422aeffeee7553c1d735e5e332"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/summary_metrics.csv",
+          "relative_path": "reports/summary_metrics.csv",
+          "bytes": 539,
+          "sha256": "05aff2d306755e08edb1b835e062de2970e5330a166375541e7f08000766a82d",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\summary_metrics.csv",
+          "local_sha256": "05aff2d306755e08edb1b835e062de2970e5330a166375541e7f08000766a82d"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/val_detailed_metrics.json",
+          "relative_path": "reports/val_detailed_metrics.json",
+          "bytes": 1481,
+          "sha256": "68ac374271a1cc62700278439a3c002bc9bdc9b1f4b08c835bccee7c89238d82",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\val_detailed_metrics.json",
+          "local_sha256": "68ac374271a1cc62700278439a3c002bc9bdc9b1f4b08c835bccee7c89238d82"
+        },
+        {
+          "remote_path": "/home/dunam/Documents/DoAnTotNghiep/Bearing_GAF_HybridDL/results/EXP0063/val_summary_metrics.csv",
+          "relative_path": "reports/val_summary_metrics.csv",
+          "bytes": 540,
+          "sha256": "363ef447a510659ae00ceae997fbe7c854fa3b992f80af47a893dd3bae7632a4",
+          "local_path": "EXP0063_Fca-ResNet34_seed43\\reports\\val_summary_metrics.csv",
+          "local_sha256": "363ef447a510659ae00ceae997fbe7c854fa3b992f80af47a893dd3bae7632a4"
+        }
+      ]
+    }
+  ],
+  "verified": true,
+  "finished_utc": "2026-12-16T18:38:00.126141+00:00"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "default": "EXP0054",
+  "models": [
+    {
+      "id": "RIG_EXTRA_TREES_V1",
+      "name": "Rig Extra Trees v1 / XYZ / 3 classes",
+      "manifest": "rig_extra_trees_v1/manifest.json",
+      "input_type": "xyz_stats18"
+    },
+    {
+      "id": "EXP0018",
+      "name": "EXP0018 / ResNet18 / seed 44",
+      "manifest": "selected/EXP0018.manifest.json",
+      "input_type": "gasf_cwt"
+    },
+    {
+      "id": "EXP0054",
+      "name": "EXP0054 / ResNet18-SE / seed 44",
+      "manifest": "selected/EXP0054.manifest.json",
+      "input_type": "gasf_cwt"
+    },
+    {
+      "id": "EXP0058",
+      "name": "EXP0058 / Zhou-CNN-ViT / seed 42",
+      "manifest": "selected/EXP0058.manifest.json",
+      "input_type": "gadf"
+    },
+    {
+      "id": "EXP0059",
+      "name": "EXP0059 / WDCNN / seed 42",
+      "manifest": "selected/EXP0059.manifest.json",
+      "input_type": "raw1d"
+    },
+    {
+      "id": "EXP0063",
+      "name": "EXP0063 / Fca-ResNet34 / seed 43",
+      "manifest": "selected/EXP0063.manifest.json",
+      "input_type": "gadf"
+    }
+  ]
+}

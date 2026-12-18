@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mounted baseline v1 (provisional)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "calibration_sha256",
+    "mounting_id",
+    "sensor_id",
+    "mean_g",
+    "unit_vector",
+    "metrics",
+    "limits",
+    "sign_convention"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "calibration_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mounting_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sensor_id": {
+      "type": "string"
+    },
+    "mean_g": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "unit_vector": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object"
+    },
+    "sign_convention": {
+      "type": "string"
+    }
+  },
+  "$comment": "Runtime additionally validates finite/nonzero mean, normalized matching direction, calibration hash, device compatibility and explicit unchanged-mount confirmation. No automatic default direction."
+}

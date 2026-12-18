@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "provenance": "Companion run YAML SHA256 33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564; reviewed source 18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0; historical training revision unknown",
+  "window": 1024,
+  "stride": 512,
+  "image_size": 224,
+  "channel_order": [
+    "gadf"
+  ],
+  "normalization": "per_window_minmax_-1_1",
+  "paa": "floor_linspace_nonoverlap",
+  "resize": "bilinear_align_corners_false",
+  "training_fs_hz": 12000,
+  "cwt": {
+    "scales": 128,
+    "min_scale": 1,
+    "max_scale": 128,
+    "scale_spacing": "geometric",
+    "method": "fft",
+    "normalization": "minmax",
+    "wavelet": "cmor100-1"
+  }
+}

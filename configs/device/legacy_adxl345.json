@@ -1,0 +1,19 @@
+{
+  "name": "ADXL345 / ESP32 legacy (unverified)",
+  "protocol": "legacy_csv_v1",
+  "port": "",
+  "baud": 921600,
+  "columns": {"timestamp": 0, "x": 1, "y": 2, "z": 3},
+  "timestamp_unit": "us",
+  "timestamp_semantics": "micros after XYZ read; sensor sample time unknown",
+  "timestamp_bits": 32,
+  "axis": "x",
+  "raw_to_g": 1.0,
+  "range_g": 16.0,
+  "declared_odr_hz": 3200,
+  "verified_new_sample_rate_hz": null,
+  "verification": "unknown",
+  "gap_us": 5000,
+  "timeout_s": 3.0,
+  "scale_status": "candidate firmware only; not calibrated"
+}

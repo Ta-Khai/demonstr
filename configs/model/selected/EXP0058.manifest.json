@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checkpoint": "..\\..\\..\\checkpoints\\selected_20261217\\EXP0058_Zhou-CNN-ViT_seed42\\EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+  "sha256": "5638240946ecae92526c2d6072a2610519e5102771e9da42b41454119ba55bf1",
+  "architecture": "Zhou-CNN-ViT",
+  "input_type": "gadf",
+  "label_order": [
+    "Normal",
+    "B",
+    "IR",
+    "OR"
+  ],
+  "labels_confirmed": true,
+  "label_mapping_status": "Companion YAML and reviewed label-to-index source verified; historical training source revision unknown",
+  "source_revision": "reviewed implementation 18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0; historical training revision UNKNOWN",
+  "reviewed_implementation_revision": "18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0",
+  "training_revision_status": "unknown",
+  "provenance": "Verified transferred checkpoint/config, EXP0058 seed 42; validation selection only",
+  "domain_validation": "unvalidated",
+  "feature_config": "EXP0058.features.json",
+  "backend": "cpu",
+  "dropout": 0.1,
+  "bundle_relative_path": "selected_20261217/EXP0058_Zhou-CNN-ViT_seed42/EXP0058_gadf-zhou-cnn-vit_file_level_seed42.pth",
+  "transfer_manifest": "transfer_manifest.json",
+  "run_config": "EXP0058.run.yaml",
+  "run_config_sha256": "33e230450c9d57874b2486d875e53c5c14e830b11384503e06fb92fea1ec3564",
+  "experiment": "EXP0058",
+  "seed": 42,
+  "transfer_manifest_sha256": "d8ba82d33cf887a07a85e23329a251822426c57c4ccaa9cec9d2fa2063a8a50d"
+}

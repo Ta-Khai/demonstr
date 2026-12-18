@@ -1,0 +1,77 @@
+{
+  "scope": "ZIP only; historical training not confirmed",
+  "atol": 2e-06,
+  "rtol": 1e-06,
+  "fixtures": {
+    "capture": {
+      "gasf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "gadf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "cwt": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      }
+    },
+    "asymmetric": {
+      "gasf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "gadf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "cwt": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      }
+    },
+    "impulse": {
+      "gasf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "gadf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "cwt": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      }
+    },
+    "random": {
+      "gasf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "gadf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "cwt": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      }
+    },
+    "constant": {
+      "gasf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "gadf": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      },
+      "cwt": {
+        "max_error": 0.0,
+        "mean_error": 0.0
+      }
+    }
+  }
+}

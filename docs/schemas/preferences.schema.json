@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bearing-diagnostics:preferences:1",
+  "title": "Data-only application preferences v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "device", "feature", "device_source", "feature_source", "data_root", "mode"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "device": {"$ref": "config.schema.json#/$defs/device"},
+    "feature": {"$ref": "config.schema.json#/$defs/features"},
+    "device_source": {"$ref": "#/$defs/source"},
+    "feature_source": {"$ref": "#/$defs/source"},
+    "data_root": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["Replay", "Offline analysis", "Serial"]}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["kind", "name", "path", "sha256"],
+      "properties": {
+        "kind": {"enum": ["built_in", "file", "custom"]},
+        "name": {"type": "string"},
+        "path": {"type": "string"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    }
+  },
+  "$comment": "Writer emits this allowlist. Runtime ignores extra injected model/opt-in keys rather than loading them. Absolute path, source hash and cross-field constraints are runtime checks."
+}

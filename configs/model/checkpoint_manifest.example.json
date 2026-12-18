@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "checkpoint": "../../checkpoints/REPLACE_WITH_REAL_WEIGHTS.pth",
+  "sha256": "REPLACE_WITH_SHA256",
+  "architecture": "ResNet18-SE",
+  "label_order": [
+    "Normal",
+    "B",
+    "IR",
+    "OR"
+  ],
+  "labels_confirmed": false,
+  "source_revision": "REPLACE_WITH_CONFIRMED_TRAINING_REVISION",
+  "provenance": "REPLACE_WITH_RUN_ID_AND_CONFIG_EVIDENCE",
+  "domain_validation": "unvalidated",
+  "feature_config": "proposed_gasf_cwt.json",
+  "backend": "cpu",
+  "dropout": 0.1,
+  "input_type": "gasf_cwt"
+}

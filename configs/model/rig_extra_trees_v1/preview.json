@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "provenance": "Rig Extra Trees v1 Z preview only; 3200 Hz declared ODR, physical rate unverified; not model input",
+  "window": 1024,
+  "stride": 512,
+  "image_size": 224,
+  "channel_order": [
+    "gasf",
+    "cwt"
+  ],
+  "normalization": "per_window_minmax_-1_1",
+  "paa": "floor_linspace_nonoverlap",
+  "resize": "bilinear_align_corners_false",
+  "training_fs_hz": 3200,
+  "cwt": {
+    "scales": 128,
+    "min_scale": 1,
+    "max_scale": 128,
+    "scale_spacing": "geometric",
+    "method": "fft",
+    "normalization": "minmax",
+    "wavelet": "cmor100-1"
+  }
+}

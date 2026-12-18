@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "six_pose_provisional_20261216",
+  "status": "provisional",
+  "input_units": "nominal_g",
+  "axis_order": [
+    "x",
+    "y",
+    "z"
+  ],
+  "offset_g": [
+    0.0009393143184283081,
+    0.04000166799006499,
+    0.13269781123247476
+  ],
+  "gain": [
+    0.9732620721270414,
+    0.9707319484408916,
+    1.0198024099499396
+  ],
+  "sensor_id": "unknown",
+  "device": {
+    "name": "ADXL345 / ESP32 FIFO v2 (requires verified wiring)",
+    "protocol": "bd_binary_v2",
+    "port": "",
+    "baud": 921600,
+    "columns": {
+      "timestamp": 0,
+      "x": 1,
+      "y": 2,
+      "z": 3
+    },
+    "timestamp_unit": "us",
+    "timestamp_semantics": "FIFO register read time, NOT sensor sample time",
+    "timestamp_bits": 64,
+    "axis": "x",
+    "raw_to_g": 0.0039,
+    "range_g": 16.0,
+    "declared_odr_hz": 3200,
+    "verified_new_sample_rate_hz": null,
+    "verification": "unknown",
+    "gap_us": 20000,
+    "timeout_s": 3.0,
+    "scale_status": "nominal full-resolution scale; not calibrated"
+  },
+  "date": "2026-12-16 UTC / 2026-12-17 local validation",
+  "method": "Hand-held six-pose diagonal offset/gain estimate; first 2 host seconds excluded; flagged samples excluded",
+  "source_sha256": {
+    "recordings\\calibration\\plus_x_20261216T114816Z\\samples.csv": "e060a8b1779f37cfb2e85ef3563f01280d4b89d7e95e5f4ac4882f4af1c8c9b0",
+    "recordings\\calibration\\plus_x_20261216T114816Z\\summary.json": "ad3e3e07c29ce6eb5269b777907fc6abff51665724ba0596ae76d538388cc46e",
+    "recordings\\calibration\\plus_x_20261216T114816Z\\raw.stream": "6c0a253b774cfe888965ac94e7ea47adc2bb697c2cfffb0552f9dade0486b793",
+    "recordings\\calibration\\minus_x_20261216T114956Z\\samples.csv": "8baa23f0cf233a5f25b49c4a0c350bddb9f574b068e036eb0d095454f4005221",
+    "recordings\\calibration\\minus_x_20261216T114956Z\\summary.json": "223d38c248f0bb84c0fc6e987431919a7e66ce071ba12a290c7b6a42ba4cc0af",
+    "recordings\\calibration\\minus_x_20261216T114956Z\\raw.stream": "4c24b950b4f36f69f0b19acc11d683af725530b0cdcfda6880aaa0b4182b4666",
+    "recordings\\calibration\\plus_y_20261216T115119Z\\samples.csv": "e5fe462400152f162dac6b8943c37da66f95ece28d309749469a02c1780e5780",
+    "recordings\\calibration\\plus_y_20261216T115119Z\\summary.json": "3bc3843f2147e83703c629389d5554c3d23b558cddbfc57c7b7696c6915d2b1d",
+    "recordings\\calibration\\plus_y_20261216T115119Z\\raw.stream": "9d5c840c4d1b1da14e46cb267a32a9f0812b97558254ff26a5d1fbd8686e5928",
+    "recordings\\calibration\\minus_y_20261216T115305Z\\samples.csv": "12f29a5c1ae14d3bec7fcbd2d45a3facbb80c38441b771ade4d0f6d1faca558b",
+    "recordings\\calibration\\minus_y_20261216T115305Z\\summary.json": "c04beb82ba80241c373def03ea737bcedc4b1c4c1dc4b12b1e03685f3f26f6a3",
+    "recordings\\calibration\\minus_y_20261216T115305Z\\raw.stream": "c50276a87ab20d36e8d802edd7288a073d247893e63cadd92a0d44e7e79ed90f",
+    "recordings\\calibration\\plus_z_20261216T115751Z\\samples.csv": "b8fad00e263c52d512ff0ee799088814e89ec4f16cc2254208f86fb4a74ae28e",
+    "recordings\\calibration\\plus_z_20261216T115751Z\\summary.json": "1d12ec15bec6a728df79236d16bc3a7122949297cbb821d5ffd71754e5d08485",
+    "recordings\\calibration\\plus_z_20261216T115751Z\\raw.stream": "f4cc75667d5cf22126e451db697d1bf75664ee10893762ddd5fac7bc0816e331",
+    "recordings\\calibration\\minus_z_20261216T115856Z\\samples.csv": "a25e1d51891f647ca177a743a707433596332c125e2fca1202dc6ade926f63ff",
+    "recordings\\calibration\\minus_z_20261216T115856Z\\summary.json": "9e7114f68c6cabde4cba146698ba991886a6e49579712f96447a5e2d18ed0067",
+    "recordings\\calibration\\minus_z_20261216T115856Z\\raw.stream": "ff578f4d09abdef9e84815e8b39d3a2a85755d7c74e183a48af094873a3e8524"
+  },
+  "limitations": [
+    "Six-pose fit checks reuse fitting data, not independent calibration validation",
+    "Per-sample standard deviations include hand movement and sensor noise",
+    "No measured sensor sampling rate or frequency-response validation",
+    "No mounted vertical direction has been established"
+  ],
+  "independent_validations": [
+    {
+      "folder": "recordings\\calibration\\validation_chip_down_20261216T171536Z",
+      "samples": 32619,
+      "mean_norm_g": 0.9840117240629137,
+      "summary_abs_error": 0.0,
+      "source_sha256": {
+        "samples.csv": "13fefd2e3793648f2f8f7d7c71ef8cf6512c1b29d54b78bf3bd401804761ec0b",
+        "raw.stream": "eff7be6b20ae30b32db89a4898abeab23e9d62b712d2e38ffd042e0f531104d1",
+        "summary.json": "429cef82f6b528b465f9d15b1891855d5f1743276a7af3c0447bb55ea5351b8d"
+      }
+    },
+    {
+      "folder": "recordings\\calibration\\validation_tilted_20261216T171935Z",
+      "samples": 32786,
+      "mean_norm_g": 1.0001957967213606,
+      "summary_abs_error": 0.0,
+      "source_sha256": {
+        "samples.csv": "19a0ae8d28acde7df008e21402d96b0b0239e307ac47465212b80bf6c3417813",
+        "raw.stream": "b4f879221014fa3da27bed47ed66c1db1e3f6b2f6707acc18db5643f826d1963",
+        "summary.json": "b8bf02312a2d719f7d811045fa8c5ca3cadec0a603d501a24e4921187aa803f4"
+      },
+      "check_selection": "host_elapsed_s >= 6 through recorded end; summary 12s endpoint rounded",
+      "direction_change_deg": 0.015944537953990395,
+      "summary_angle_abs_error": 2.285828124004574e-11
+    }
+  ],
+  "firmware_id": "bearing-fifo-0.1.0"
+}

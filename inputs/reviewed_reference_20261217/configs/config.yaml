@@ -1,0 +1,146 @@
+# =============================================================================
+#  config.yaml - single source of truth for data, features, model and training
+# =============================================================================
+#  Two ways to run:
+#    a) By hand : edit this file -> python src/train.py -> python src/evaluate.py --experiment-id EXPxxxx
+#    b) By plan : list the runs in configs/plan.yaml -> python scripts/run_plan.py
+#                 (run_plan edits model / input_type / seed / overrides here for each run, then restores this file)
+#
+#  Changing data.* / split.* / evaluation.* rebuilds data/processed automatically (data.auto_prepare: true).
+#  model.* and training.* never need new data.
+#  The demo (demo/app.py) reads window_size, overlap, image_size, data.cwt and data.features from this file,
+#  so they must match the run that produced the checkpoint you load.
+# =============================================================================
+
+project_name: bearing_gaf_hybrid
+seed: 42                      # seeds model initialisation and training (the file split uses split.seed)
+
+labels: {Normal: 0, B: 1, IR: 2, OR: 3}   # class name -> class index (order defines the output units)
+
+# =============================================================================
+#  DATA AND FEATURES
+# =============================================================================
+data:
+  # ---- Paths (relative to the project root) ----
+  raw_path: data/raw              # train/val source .mat files
+  processed_path: data/processed  # generated arrays (.npy)
+  test_path: data/test            # held-out test .mat files
+
+  # ---- CWRU folder layout ----
+  normal_subdir: Normal
+  fault_subdirs:
+    DE: 12k_Drive_End_Bearing_Fault_Data
+    FE: 12k_Fan_End_Bearing_Fault_Data
+  active_sources: [DE]            # [DE] | [FE] | [DE, FE]   (which accelerometer channel to use)
+
+  # true : train.py / evaluate.py build missing or out-of-date data/processed on the spot (raw1d never needs it).
+  # false: use data/processed as it is (run `python src/prepare_data.py` yourself).
+  auto_prepare: true
+
+  # ---- Input features (input_type) ----
+  # Tokens gasf | gadf | fusion | cwt joined by "_", one token = one channel, stacked in the written order
+  # (no repeated tokens; `fusion` needs gasf and gadf):
+  #   gasf | gadf | cwt (1 ch) · gasf_gadf | gasf_cwt | gadf_cwt (2 ch) · gasf_gadf_cwt (3 ch)
+  #   raw1d : raw normalized window, only for ResNet1D-18 / WDCNN (no image)
+  #   legacy: gasf_gadf_stack | gasf_gadf_wsum | gasf_gadf_dual (2 ch, the last two ResNet18 only)
+  # Fca-ResNet34 needs gadf (1 channel) or a 3-channel input.
+  input_type: gasf
+
+  # ---- Signal windowing and image size ----
+  window_size: 1024               # samples per window
+  overlap: 512                    # samples shared by consecutive windows (stride = window_size - overlap)
+  image_size: 224                 # output image height and width (Zhou-CNN-ViT requires 224)
+  gaf_batch_size: 128             # batch size used by prepare_data.py when building images offline
+
+  # ---- CWT ----
+  # prepare_data.py always builds BOTH variants; `wavelet` only selects the one used for training / evaluation / demo.
+  cwt:
+    wavelet: cmor100-1            # cmor100-1 | cmor1.5-1.0
+    sampling_rate: 12000          # Hz
+    variants:
+      cmor100-1:
+        scales: 128               # number of scales (image rows before resizing)
+        min_scale: 1
+        max_scale: 128
+        scale_spacing: geometric  # linear | geometric
+        method: fft               # conv | fft
+        normalization: minmax     # minmax | max
+      cmor1.5-1.0:
+        scales: 32
+        min_scale: 3
+        max_scale: 128
+        scale_spacing: geometric
+        method: fft
+        normalization: minmax
+
+  features:
+    fusion_w: 0.5                 # fusion channel = w * GASF + (1 - w) * GADF
+
+# =============================================================================
+#  TRAIN / VALIDATION SPLIT (the test set always comes from data/test)
+# =============================================================================
+split:
+  mode: file_level              # file_level | window_level   (all experiments use file_level)
+  seed: 42                      # seed of the file split and of the test noise (independent of the training `seed`)
+  # file_level: whole files go to either train or val (no leakage between windows of one file).
+  # window_level: all windows are pooled, then split stratified by class.
+  window_level: {val_ratio: 0.2}
+  # file_level counts per class as [train_files, val_files]
+  file_level:
+    DE: {Normal: [2, 1], B: [12, 2], IR: [12, 2], OR: [20, 5]}
+    FE: {Normal: [2, 1], B: [8, 2], IR: [8, 2], OR: [15, 3]}
+
+# =============================================================================
+#  MODEL
+# =============================================================================
+model:
+  # Backbones : ResNet18 | ResNet50 | EfficientNet-B0 | MobileNetV3-Large-1.0 | VGG16 | ResNet1D-18 (raw1d)
+  # Attention : ResNet18-SE | ResNet18-CBAM | ResNet18-MHSA-h1 | ResNet18-MHSA-h4 | ResNet18-MHSA-h8
+  #             ResNet18-SE-AllBlocks | ResNet18-CBAM-AllBlocks
+  # Baselines : Zhou-CNN-ViT | WDCNN (raw1d) | Fca-ResNet34 (gadf)
+  name: ResNet18
+  pretrained: false               # true = start from ImageNet weights
+  dropout: 0.1
+
+# =============================================================================
+#  TRAINING
+# =============================================================================
+training:
+  batch_size: 64                  # lower to 32 if you run out of GPU memory
+  epochs: 200
+  learning_rate: 0.0001           # Adam; ReduceLROnPlateau (factor 0.5, patience 3) is fixed in train.py
+  patience: 30                    # early stopping on validation loss; set equal to `epochs` to disable
+  checkpoint_dir: models
+  num_workers: 4                  # keep 0 on Windows (pywt for *_cwt runs on CPU)
+
+  # ---- Class imbalance (TRAIN set only) ----
+  class_imbalance:
+    method: none                  # none | weighted_loss | weighted_sampler | combined
+    sampler:                      # used by weighted_sampler and combined
+      power: 0.5                  # sample weight = 1 / class_count ** power
+      replacement: true
+      num_samples: null           # null = one epoch has as many samples as the train set
+
+  # ---- Augmentation (TRAIN only, applied to images after feature extraction) ----
+  # `{}` = no augmentation. Example (values used by E3 in configs/plan.yaml):
+  #   augmentation:
+  #     gaussian_noise: {enabled: true, std: 0.02, probability: 0.5, clamp: false, clamp_range: [-1.0, 1.0]}
+  #     random_erasing: {enabled: true, per_image: true, probability: 0.3, scale: [0.02, 0.1], ratio: [0.3, 3.3], value: 0.0}
+  #     signal_awgn: {enabled: true, probability: 0.5, snr_db_range: [0, 10], copies: 2}
+  #       AWGN on the 1-D signal BEFORE GAF/CWT (precomputed train copies, built automatically; composite inputs
+  #       such as gasf_cwt, or cwt). gaussian_noise / random_erasing act on the image instead.
+  augmentation: {}
+
+# =============================================================================
+#  NOISE EVALUATION (python src/evaluate.py runs Val AND Test in one go)
+# =============================================================================
+#  TEST : clean + AWGN at snr_db_list -> numbers reported in the thesis.
+#  VAL  : clean + AWGN at val_snr_db_list on the validation files -> ONLY used to choose between configurations:
+#         val_selection_score = mean Val accuracy over clean + val_snr_db_list (column in experiment_summary.csv);
+#         tie (< 0.5 points) -> keep the simpler configuration.
+#  Val noise seed = split.seed + val_noise_seed_offset (different from the test noise).
+evaluation:
+  snr_db_list: [0, -2, -4, -6, -8]              # TEST AWGN levels (dB)
+  nonstationary: {enabled: false, snr_base_db: -8, delta_db: 5}   # extra test noise (keep this key: its default is enabled)
+  val_snr_db_list: [0, -2, -4, -6, -8]          # VAL AWGN levels (dB)
+  val_noise_seed_offset: 10000                  # must not be 0

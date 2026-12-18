@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checkpoint": "..\\..\\..\\checkpoints\\selected_20261217\\EXP0063_Fca-ResNet34_seed43\\EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+  "sha256": "6df1b4f8135864a0e382f3ccd5b8579cecc9fc4f84e15e528cb5a86fa4bdfbec",
+  "architecture": "Fca-ResNet34",
+  "input_type": "gadf",
+  "label_order": [
+    "Normal",
+    "B",
+    "IR",
+    "OR"
+  ],
+  "labels_confirmed": true,
+  "label_mapping_status": "Companion YAML and reviewed label-to-index source verified; historical training source revision unknown",
+  "source_revision": "reviewed implementation 18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0; historical training revision UNKNOWN",
+  "reviewed_implementation_revision": "18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0",
+  "training_revision_status": "unknown",
+  "provenance": "Verified transferred checkpoint/config, EXP0063 seed 43; validation selection only",
+  "domain_validation": "unvalidated",
+  "feature_config": "EXP0063.features.json",
+  "backend": "cpu",
+  "dropout": 0.1,
+  "bundle_relative_path": "selected_20261217/EXP0063_Fca-ResNet34_seed43/EXP0063_gadf-fca-resnet34_file_level_seed43.pth",
+  "transfer_manifest": "transfer_manifest.json",
+  "run_config": "EXP0063.run.yaml",
+  "run_config_sha256": "c47f89444662a355bbbc8ced6968db9f254ab360a707362a3faa22eda9a1ffbe",
+  "experiment": "EXP0063",
+  "seed": 43,
+  "transfer_manifest_sha256": "d8ba82d33cf887a07a85e23329a251822426c57c4ccaa9cec9d2fa2063a8a50d"
+}

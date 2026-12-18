@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "provenance": "Final-submission plan winners gasf_cwt / ResNet18-SE; preprocessing from final config. Checkpoint-run parity UNCONFIRMED. See docs/MODEL_ALIGNMENT.md.",
+  "window": 1024,
+  "stride": 512,
+  "image_size": 224,
+  "channel_order": [
+    "gasf",
+    "cwt"
+  ],
+  "normalization": "per_window_minmax_-1_1",
+  "paa": "floor_linspace_nonoverlap",
+  "resize": "bilinear_align_corners_false",
+  "training_fs_hz": 12000,
+  "cwt": {
+    "wavelet": "cmor100-1",
+    "scales": 128,
+    "min_scale": 1,
+    "max_scale": 128,
+    "scale_spacing": "geometric",
+    "method": "fft",
+    "normalization": "minmax"
+  }
+}

@@ -1,0 +1,111 @@
+project_name: bearing_gaf_hybrid
+seed: 43
+labels:
+  Normal: 0
+  B: 1
+  IR: 2
+  OR: 3
+data:
+  raw_path: data/raw
+  processed_path: data/processed
+  test_path: data/test
+  normal_subdir: Normal
+  fault_subdirs:
+    DE: 12k_Drive_End_Bearing_Fault_Data
+    FE: 12k_Fan_End_Bearing_Fault_Data
+  active_sources:
+  - DE
+  auto_prepare: true
+  input_type: gadf
+  window_size: 1024
+  overlap: 512
+  image_size: 224
+  gaf_batch_size: 128
+  cwt:
+    wavelet: cmor100-1
+    sampling_rate: 12000
+    variants:
+      cmor100-1:
+        scales: 128
+        min_scale: 1
+        max_scale: 128
+        scale_spacing: geometric
+        method: fft
+        normalization: minmax
+      cmor1.5-1.0:
+        scales: 32
+        min_scale: 3
+        max_scale: 128
+        scale_spacing: geometric
+        method: fft
+        normalization: minmax
+  features:
+    fusion_w: 0.5
+split:
+  mode: file_level
+  seed: 42
+  window_level:
+    val_ratio: 0.2
+  file_level:
+    DE:
+      Normal:
+      - 2
+      - 1
+      B:
+      - 12
+      - 2
+      IR:
+      - 12
+      - 2
+      OR:
+      - 20
+      - 5
+    FE:
+      Normal:
+      - 2
+      - 1
+      B:
+      - 8
+      - 2
+      IR:
+      - 8
+      - 2
+      OR:
+      - 15
+      - 3
+model:
+  name: Fca-ResNet34
+  pretrained: false
+  dropout: 0.1
+training:
+  batch_size: 32
+  epochs: 200
+  learning_rate: 0.001
+  patience: 30
+  checkpoint_dir: models
+  num_workers: 4
+  class_imbalance:
+    method: none
+    sampler:
+      power: 0.5
+      replacement: true
+      num_samples: null
+  augmentation: {}
+evaluation:
+  snr_db_list:
+  - 0
+  - -2
+  - -4
+  - -6
+  - -8
+  nonstationary:
+    enabled: false
+    snr_base_db: -8
+    delta_db: 5
+  val_snr_db_list:
+  - 0
+  - -2
+  - -4
+  - -6
+  - -8
+  val_noise_seed_offset: 10000

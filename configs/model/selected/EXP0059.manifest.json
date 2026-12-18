@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "checkpoint": "..\\..\\..\\checkpoints\\selected_20261217\\EXP0059_WDCNN_seed42\\EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+  "sha256": "4005536a39dc76c83918207ac3dbee8c8ec39159f945fb434d5dbfa81a9299a5",
+  "architecture": "WDCNN",
+  "input_type": "raw1d",
+  "label_order": [
+    "Normal",
+    "B",
+    "IR",
+    "OR"
+  ],
+  "labels_confirmed": true,
+  "label_mapping_status": "Companion YAML and reviewed label-to-index source verified; historical training source revision unknown",
+  "source_revision": "reviewed implementation 18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0; historical training revision UNKNOWN",
+  "reviewed_implementation_revision": "18b6fcc9e1e04d0ba4df7870fbde67b3d74e86a0",
+  "training_revision_status": "unknown",
+  "provenance": "Verified transferred checkpoint/config, EXP0059 seed 42; validation selection only",
+  "domain_validation": "unvalidated",
+  "feature_config": "EXP0059.features.json",
+  "backend": "cpu",
+  "dropout": 0.1,
+  "bundle_relative_path": "selected_20261217/EXP0059_WDCNN_seed42/EXP0059_raw1d-wdcnn_file_level_seed42.pth",
+  "transfer_manifest": "transfer_manifest.json",
+  "run_config": "EXP0059.run.yaml",
+  "run_config_sha256": "d3774d1c12568802dfc4284dc5febf64ed05ad40dfaaaed4c7aa9d66ef88f6c8",
+  "experiment": "EXP0059",
+  "seed": 42,
+  "transfer_manifest_sha256": "d8ba82d33cf887a07a85e23329a251822426c57c4ccaa9cec9d2fa2063a8a50d"
+}

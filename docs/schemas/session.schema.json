@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bearing-diagnostics:session:1",
+  "title": "Bearing Diagnostics session metadata v1",
+  "type": "object",
+  "required": ["schema_version", "id", "started_utc", "mode", "source", "device", "feature_config", "config_sha256", "model", "experimental_enabled", "specimen", "policies", "machine"],
+  "properties": {
+    "schema_version": {"const": 1}, "id": {"type": "string"},
+    "started_utc": {"type": "string", "format": "date-time"}, "finished_utc": {"type": "string", "format": "date-time"},
+    "mode": {"enum": ["serial", "replay", "offline"]}, "source": {"type": "string"},
+    "device": {"$ref": "config.schema.json#/$defs/device"}, "feature_config": {"$ref": "config.schema.json#/$defs/features"},
+    "config_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "raw_sha256": {"type": ["string", "null"]}, "source_sha256": {"type": ["string", "null"]},
+    "model": {"type": ["object", "null"]}, "experimental_enabled": {"type": "boolean"},
+    "specimen": {"type": "object"}, "policies": {"type": "object"}, "machine": {"type": "object"},
+    "application": {"type": "object"}, "summary": {"type": "object", "required": ["counts", "prediction_counts", "prediction_ratios", "majority_vote", "tails", "elapsed_s", "error", "metrics"]}
+  },
+  "$comment": "Absence of finished_utc means finalization is incomplete. Detailed per-window/event contracts and unit semantics are in SCHEMAS.md."
+}

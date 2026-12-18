@@ -1,0 +1,129 @@
+# plan.yaml: list of runs for scripts/run_plan.py
+#
+#   python scripts/run_plan.py --list                 # numbered list, runs nothing
+#   python scripts/run_plan.py --only E3              # entries whose name contains "E3"
+#   python scripts/run_plan.py --only 6 --epochs 1    # smoke test of entry 6
+#
+# Selection uses validation only: mean Val macro-F1 over clean + SNR 0/-2/-4/-6/-8 (column
+# val_selection_score), averaged over the seeds. If two variants are within 0.5 points, keep the simpler one.
+# A run whose settings match an evaluated run in results/experiment_summary.csv is skipped.
+#
+# Decisions:
+#   E1   input:     GASF+CWT (CWT alone is within the seed std; GASF+CWT keeps GAF in scope)
+#   E2a  backbone:  ResNet18 (ResNet50 is within the std, about 2x heavier and less stable)
+#   E2b  attention: SE
+#   E3   training:  signal_awgn + random_erasing
+#   E3b  recheck:   SE kept (more stable than plain ResNet18)
+#   E4   baselines: model, input and hyper-parameters of each paper, trained clean
+
+# Winners of earlier stages. Edit them here only: later entries follow through the YAML anchors.
+# run_plan.py ignores this key.
+winners:
+  input: &WIN_INPUT gasf_cwt          # E1
+  model: &WIN_MODEL ResNet18-SE       # E2b
+  training: &WIN_TRAIN                # E3, identical to `config.training` of "E3 training combination"
+    augmentation:
+      signal_awgn: {enabled: true, probability: 0.5, snr_db_range: [0, 10], copies: 2}
+      random_erasing: {enabled: true, per_image: true, probability: 0.3, scale: [0.02, 0.1], ratio: [0.3, 3.3], value: 0.0}
+
+defaults:
+  seeds: [42, 43, 44]
+  split_mode: file_level
+  evaluate: true                      # run src/evaluate.py (Val noisy + Test) after training
+  config: {}                          # keys of configs/config.yaml, deep-merged into every run
+
+runs:
+  # E1: input features
+  - name: E1 raw1d reference (ResNet1D-18, not selectable)
+    enabled: false
+    model: ResNet1D-18
+    input_type: raw1d
+
+  - name: E1 feature (ResNet18)
+    enabled: false
+    model: ResNet18
+    input_type: [gasf, gadf, cwt, gasf_gadf, gasf_cwt, gadf_cwt, gasf_gadf_cwt]
+
+  # E2a: backbones
+  - name: E2a backbone
+    enabled: false
+    model: [ResNet50, EfficientNet-B0, MobileNetV3-Large-1.0]
+    input_type: *WIN_INPUT
+
+  # E2b: attention
+  - name: E2b attention
+    enabled: false
+    model: [ResNet18, ResNet18-SE, ResNet18-CBAM, ResNet18-MHSA-h8]
+    input_type: *WIN_INPUT
+
+  # E3: training strategy. "none" is the E2b run of the winning model (skipped automatically).
+  - name: E3 training none
+    enabled: false
+    model: *WIN_MODEL
+    input_type: *WIN_INPUT
+
+  - name: E3 training weighted_loss
+    enabled: false
+    model: *WIN_MODEL
+    input_type: *WIN_INPUT
+    config:
+      training:
+        class_imbalance: {method: weighted_loss}
+
+  # AWGN on the 1D signal before GAF/CWT, from `copies` precomputed noisy train sets (SNR ~ U[snr_db_range]
+  # per window); each sample is swapped for a noisy copy with `probability`. Train and test noise are both AWGN.
+  - name: E3 training signal_awgn
+    enabled: false
+    model: *WIN_MODEL
+    input_type: *WIN_INPUT
+    config:
+      training:
+        augmentation:
+          signal_awgn: {enabled: true, probability: 0.5, snr_db_range: [0, 10], copies: 2}
+
+  - name: E3 training random_erasing
+    enabled: false
+    model: *WIN_MODEL
+    input_type: *WIN_INPUT
+    config:
+      training:
+        augmentation:
+          random_erasing: {enabled: true, per_image: true, probability: 0.3, scale: [0.02, 0.1], ratio: [0.3, 3.3], value: 0.0}
+
+  # Combination of the two best single strategies.
+  - name: E3 training combination
+    enabled: false
+    model: *WIN_MODEL
+    input_type: *WIN_INPUT
+    config:
+      training:
+        augmentation:
+          signal_awgn: {enabled: true, probability: 0.5, snr_db_range: [0, 10], copies: 2}
+          random_erasing: {enabled: true, per_image: true, probability: 0.3, scale: [0.02, 0.1], ratio: [0.3, 3.3], value: 0.0}
+
+  # E3b: plain ResNet18 vs ResNet18-SE, both with the E3 training (the SE runs are the E3 combination).
+  - name: E3b recheck attention
+    enabled: false
+    model: [ResNet18, ResNet18-SE]
+    input_type: *WIN_INPUT
+    config:
+      training: *WIN_TRAIN
+
+  # E4: paper baselines, trained clean on the same data, split, 1024-sample windows and 4 classes.
+  - name: E4 baseline Zhou-CNN-ViT
+    enabled: false
+    model: Zhou-CNN-ViT
+    input_type: gadf                  # as in the paper
+    seeds: [42]                       # one seed only (136.7 M parameters); paper hparams = project defaults
+
+  - name: E4 baseline WDCNN
+    enabled: false
+    model: WDCNN
+    input_type: raw1d                 # paper uses 2048-sample segments; lr and batch not given, project defaults
+
+  - name: E4 baseline Fca-ResNet34
+    enabled: false
+    model: Fca-ResNet34
+    input_type: gadf
+    config:
+      training: {batch_size: 32, learning_rate: 0.001}   # Wei et al., Table 3 (paper trains 300 epochs)

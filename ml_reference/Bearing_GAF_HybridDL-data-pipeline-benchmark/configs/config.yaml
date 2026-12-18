@@ -1,0 +1,169 @@
+# =============================================================================
+#  config.yaml - single source of truth for data, features, model and training
+# =============================================================================
+#  Typical workflow
+#    1. Edit this file.
+#    2. If you changed anything under `data:` or `split:` -> python src/prepare_data.py --regen-test
+#    3. Train                                              -> python src/train.py
+#    4. Evaluate / demo                                    -> python src/evaluate.py / python demo/app.py
+#
+#  Which settings need `prepare_data.py` to be re-run?
+#    data.*  (sources, window_size, overlap, image_size, cwt.*)   YES
+#    split.*                                                      YES
+#    model.*, training.*, evaluation.*, ablation.*                NO
+#
+#  The demo (demo/app.py) reads window_size, overlap, image_size, data.cwt and
+#  data.features from this file, so they must match the run that produced the
+#  checkpoint you load.
+#
+#  Current values reproduce the notebook run "Resnet18-CBAM-gasf_gadf_cwt".
+# =============================================================================
+
+project_name: bearing_gaf_hybrid
+seed: 42                      # seeds model initialisation and the file split in prepare_data.py
+
+labels: {Normal: 0, B: 1, IR: 2, OR: 3}   # class name -> class index (order defines the output units)
+
+# =============================================================================
+#  DATA AND FEATURES
+# =============================================================================
+data:
+  # ---- Paths (relative to the project root) ----
+  raw_path: data/raw              # train/val source .mat files
+  processed_path: data/processed  # generated arrays (.npy)
+  test_path: data/test            # held-out test .mat files
+
+  # ---- CWRU folder layout ----
+  normal_subdir: Normal
+  fault_subdirs:
+    DE: 12k_Drive_End_Bearing_Fault_Data
+    FE: 12k_Fan_End_Bearing_Fault_Data
+  active_sources: [DE]            # [DE] | [FE] | [DE, FE]   (which accelerometer channel to use)
+
+  # ---- Input features (input_type) ----
+  # Build the input by joining feature tokens with "_". One token = one image
+  # channel, stacked in the order written.
+  #   tokens : gasf | gadf | fusion | cwt
+  #   rules  : no repeated tokens; `fusion` needs both gasf and gadf
+  #   examples:
+  #     gasf_gadf                  -> 2 channels
+  #     gasf_gadf_cwt              -> 3 channels
+  #  #  # Legacy single-array types are still accepted:
+  #   gasf | gadf | cwt (1 channel) | gasf_gadf_stack (2 channels)
+  #   gasf_gadf_wsum | gasf_gadf_dual (2 channels, ResNet18 only)
+  # GASF/GADF are computed on the fly from the saved windows; CWT is read
+  # from the offline file that matches `data.cwt.wavelet`.
+  input_type: gasf_gadf_cwt
+
+  # ---- Signal windowing and image size ----
+  window_size: 1024               # samples per window
+  overlap: 512                    # samples shared by consecutive windows (stride = window_size - overlap)
+  image_size: 224                 # output image height and width (Zhou-CNN-ViT requires 224)
+  gaf_batch_size: 128             # batch size used by prepare_data.py when building images offline
+
+  # ---- CWT (the only place where CWT is configured) ----
+  # prepare_data.py always builds BOTH variants below for train/val/test.
+  # `wavelet` only selects which variant is used for training, evaluation and the demo.
+  # Changing any variant parameter requires re-running prepare_data.py.
+  cwt:
+    wavelet: cmor100-1            # cmor100-1 | cmor1.5-1.0
+    sampling_rate: 12000          # Hz
+    variants:
+      cmor100-1:
+        scales: 128               # number of scales (image rows before resizing)
+        min_scale: 1
+        max_scale: 128
+        scale_spacing: geometric  # linear | geometric
+        method: fft               # conv | fft
+        normalization: minmax     # minmax | max
+      cmor1.5-1.0:
+        scales: 32
+        min_scale: 3
+        max_scale: 128
+        scale_spacing: geometric  # linear | geometric
+        method: fft               # conv | fft
+        normalization: minmax     # minmax | max
+
+  # ---- Other features (CWT is NOT configured here) ----
+  features:
+    fusion_w: 0.5                 # fusion channel = w * GASF + (1 - w) * GADF
+
+# =============================================================================
+#  TRAIN / VALIDATION SPLIT (the test set always comes from data/test)
+# =============================================================================
+split:
+  mode: file_level                # file_level | window_level
+  # file_level: whole files go to either train or val (no leakage between windows of one file).
+  # window_level: all windows are pooled, then split stratified by class.
+  window_level: {val_ratio: 0.2}
+  # file_level counts per class as [train_files, val_files]
+  file_level:
+    DE: {Normal: [2, 1], B: [12, 2], IR: [12, 2], OR: [20, 5]}
+    FE: {Normal: [2, 1], B: [8, 2], IR: [8, 2], OR: [15, 3]}
+
+# =============================================================================
+#  MODEL
+# =============================================================================
+model:
+  # Backbones:  VGG16 | ResNet18 | ResNet50 | EfficientNet-B0 | MobileNetV3-Large-1.0 | Zhou-CNN-ViT
+  # Attention:  ResNet18-SE | ResNet18-CBAM | ResNet18-MHSA-h1 | ResNet18-MHSA-h4 | ResNet18-MHSA-h8
+  #             ResNet18-SE-AllBlocks | ResNet18-CBAM-AllBlocks
+  name: ResNet18-CBAM
+  pretrained: false               # true = start from ImageNet weights
+  dropout: 0.1
+
+# =============================================================================
+#  TRAINING
+# =============================================================================
+training:
+  batch_size: 64                  # lower to 32 if you run out of GPU memory
+  epochs: 200
+  learning_rate: 0.0001           # Adam; ReduceLROnPlateau (factor 0.5, patience 3) is fixed in train.py
+  patience: 30                    # early stopping on validation loss; set equal to `epochs` to disable
+  checkpoint_dir: models
+  num_workers: 4                  # important for *_cwt inputs (pywt runs on CPU); try 0 or 2 on Windows if it fails
+
+  # ---- Class imbalance (applies to the TRAIN set only) ----
+  use_class_weights: false        # legacy switch, read only if class_imbalance.method is missing (an explicit method, even none, wins)
+  class_imbalance:
+    method: none                  # none | weighted_loss | weighted_sampler | combined
+    sampler:                      # used by weighted_sampler and combined
+      power: 0.5                  # sample weight = 1 / class_count ** power
+      replacement: true
+      num_samples: null           # null = one epoch has as many samples as the train set
+
+  # ---- Augmentation (TRAIN only, applied to images after feature extraction) ----
+  # `{}` disables augmentation. Example with random erasing enabled:
+  #   augmentation:
+  #     gaussian_noise: {enabled: true, std: 0.02, probability: 0.5, clamp: false}
+  #     random_erasing:
+  #       enabled: true
+  #       per_image: true         # true = erase each image independently (notebook behaviour); false = per batch
+  #       probability: 0.5
+  #       scale: [0.02, 0.2]      # erased area as a fraction of the image
+  #       ratio: [0.3, 3.3]       # aspect ratio range (per_image: true only)
+  #       value: 0.0              # fill value (per_image: true only)
+  augmentation: {}
+
+# =============================================================================
+#  NOISE EVALUATION (applied to the test set at evaluation time)
+# =============================================================================
+evaluation:
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  snr_db_list: [0, -2, -4, -6, -8, -10, -12]    # AWGN levels (dB)
+  nonstationary: {enabled: true, snr_base_db: -8, delta_db: 5}
+
+# =============================================================================
+#  ABLATION STUDIES (experiments 3 and 4, scripts/run_experiments.py)
+# =============================================================================
+ablation:
+  output_dir: results/ablation
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  test_condition: clean
+  early_stopping_min_delta: 0.0
+  class_imbalance:
+    methods: [none, weighted_sampler, weighted_loss, combined]
+  augmentation:
+    gaussian_noise: {clamp: false, clamp_range: [-1.0, 1.0], probability: 0.5, std: 0.02}
+    mixup: {alpha: 0.2, probability: 0.5}
+    random_erasing: {probability: 0.3, scale: [0.02, 0.1]}
