@@ -47,7 +47,7 @@ def main():
         raise ValueError("Packaged UI catalog/opt-in mismatch")
     dl_session = load_json(sorted((output / "dl_compatibility/recordings").glob("*/session.json"))[-1])
     if dl_session["summary"]["counts"].get("predicted") != 1 or dl_session["summary"]["error"]:
-        raise ValueError("Previously selected DL checkpoint failed in 0.5.0 package")
+        raise ValueError("Previously selected DL checkpoint failed in the package")
     report = {"exe_sha256": digest(exe), "manifest_sha256": digest(manifest),
               "original_model_sha256": digest(folder / "_internal/checkpoints/rig_extra_trees_v1/ExtraTrees_rig_xyz_v1.joblib"),
               "portable_model_sha256": digest(folder / "_internal/checkpoints/rig_extra_trees_v1/ExtraTrees_rig_xyz_v1_portable.npz"),
