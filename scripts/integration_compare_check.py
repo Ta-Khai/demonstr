@@ -16,7 +16,7 @@ def main():
  baseline=measure_baseline(baseline_nominal,cal,mounting_id="SYNTHETIC_AUDIT_ONLY",sequences=np.arange(25000),timestamps_us=np.arange(25000)*313)
  profile={"mode":"vertical","axis":"x","calibration":cal,"baseline":baseline,"mounting_id":baseline["mounting_id"],"mounting_confirmed":True}
  rows=[];path=compare_recording(work,load_json(root/"configs/device/bd_binary_v2.json"),load_json(root/"configs/model/proposed_gasf_cwt.json"),raw,profile,True,rows.append)
- assert len(rows)==10 and sum(r["status"]=="skipped" for r in rows)==5 and sum(r["status"]=="predicted" for r in rows)==5
+ assert len(rows)==8 and sum(r["status"]=="skipped" for r in rows)==4 and sum(r["status"]=="predicted" for r in rows)==4
  assert all(r["window_id"]==1 for r in rows if r["status"]=="skipped")
  assert len({(r["window_id"],r["start_sample"],r["end_sample"]) for r in rows})==2
  meta=load_json(path/"session.json");assert meta["signal_profile"]==profile and meta["raw_sha256"]==digest(raw)
@@ -26,6 +26,6 @@ def main():
    if file.is_file():z.write(file,file.name)
  with zipfile.ZipFile(archive) as z:
   assert z.testzip() is None and json.loads(z.read("session.json"))["signal_profile"]==profile
- report={"scope":"Real five checkpoint compare on two synthetic arithmetic windows, not rig data. Injected X saturation must skip all models even when vertical Z looks normal.","session":str(path.relative_to(root)),"rows":len(rows),"skipped":5,"predicted":5,"raw_hash_unchanged":True,"snapshot_export_roundtrip":True,"export_sha256":digest(archive),"window_bounds":sorted({(r["window_id"],r["start_sample"],r["end_sample"]) for r in rows})}
+ report={"scope":"Real four checkpoint compare on two synthetic arithmetic windows, not rig data. Injected X saturation must skip all models even when vertical Z looks normal.","session":str(path.relative_to(root)),"rows":len(rows),"skipped":4,"predicted":4,"raw_hash_unchanged":True,"snapshot_export_roundtrip":True,"export_sha256":digest(archive),"window_bounds":sorted({(r["window_id"],r["start_sample"],r["end_sample"]) for r in rows})}
  (root/"docs/model_sensor_integration/compare.json").write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 if __name__=="__main__":main()

@@ -81,8 +81,8 @@ def test_session_snapshots_signal_and_exports_nominal_corrected_selected(tmp_pat
 
 def test_all_selected_manifests_have_verified_unknown_training_provenance():
     catalog=load_json(ROOT/"configs/model/catalog.json")
-    dl=[e for e in catalog["models"] if e["id"].startswith("EXP")]
-    assert [e["id"] for e in dl]==["EXP0018","EXP0054","EXP0058","EXP0059","EXP0063"]
+    dl=[e for e in catalog["models"] if e["input_type"] != "xyz_stats18"]
+    assert [e["id"] for e in dl]==["EXP0018","EXP0058","EXP0059","EXP0063"]
     for e in dl:
         m=load_json(ROOT/"configs/model"/e["manifest"])
         assert m["training_revision_status"]=="unknown" and m["reviewed_implementation_revision"]
@@ -121,7 +121,7 @@ def test_sensor_and_compare_dialog_have_reachable_footer_and_no_auto_optin(tmp_p
     from app.ui import MainWindow
     from app.integration_ui import SensorSetup,CompareDialog
     q=W.QApplication.instance() or W.QApplication([]);w=MainWindow(tmp_path);w.show();q.processEvents()
-    assert w.catalog.count()==7 and w.signal_profile is None
+    assert w.catalog.count()==6 and w.signal_profile is None
     for cls in (SensorSetup,CompareDialog):
         d=cls(w);d.resize(600,440);d.show();q.processEvents()
         if cls is SensorSetup:assert not d.confirm.isChecked() and d.rect().contains(d.apply.mapTo(d,d.apply.rect().bottomRight()))
@@ -159,7 +159,7 @@ def test_compare_fault_isolation_cancel_and_explicit_optin(tmp_path,monkeypatch)
     monkeypatch.setattr(comp,"Inference",Probe)
     path=comp.compare_recording(tmp_path,device,f,source,experimental=True)
     rows=[json.loads(s) for s in (path/"comparison.jsonl").read_text().splitlines()]
-    assert len(rows)==9 and sum(r["status"]=="error" for r in rows)==1 and sum(r["status"]=="predicted" for r in rows)==8
+    assert len(rows)==7 and sum(r["status"]=="error" for r in rows)==1 and sum(r["status"]=="predicted" for r in rows)==6
     assert "unit-only model load fault" in next(r["reason"] for r in rows if r["status"]=="error")
     stop=threading.Event()
     path=comp.compare_recording(tmp_path,device,f,source,experimental=True,progress=lambda r:stop.set(),cancel=stop)

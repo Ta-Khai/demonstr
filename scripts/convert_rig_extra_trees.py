@@ -54,7 +54,7 @@ def main():
     from app.rig_model import RigExtraTrees
     manifest = ROOT / "configs/model/rig_extra_trees_v1/manifest.json"
     manifest.parent.mkdir(parents=True, exist_ok=True)
-    preview = json.loads((ROOT / "configs/model/selected/EXP0054.features.json").read_text(encoding="utf-8"))
+    preview = json.loads((ROOT / "configs/model/selected/EXP0018.features.json").read_text(encoding="utf-8"))
     preview["training_fs_hz"] = 3200
     preview["provenance"] = "Rig Extra Trees v1 Z preview only; 3200 Hz declared ODR, physical rate unverified; not model input"
     (manifest.parent / "preview.json").write_text(json.dumps(preview, indent=2), encoding="utf-8")

@@ -27,7 +27,7 @@ def main():
         ["--analyze", source, "--device", device, "--manifest", manifest,
          "--experimental", "--data-root", output / "replay"],
         ["--analyze", root / "build/model-sensor-compare/synthetic_transport.stream", "--device", device,
-         "--manifest", folder / "_internal/configs/model/selected/EXP0054.manifest.json",
+         "--manifest", folder / "_internal/configs/model/selected/EXP0018.manifest.json",
          "--experimental", "--data-root", output / "dl_compatibility"],
     ]
     for command in commands:
@@ -43,7 +43,7 @@ def main():
             set(first["prediction"]["probabilities"]) != {"IR", "Normal", "OR"}):
         raise ValueError("Packaged rig model/replay output invalid")
     ui = load_json(output / "ui/ui.json")
-    if ui["catalog_items"] != 7 or ui["experimental_default"]:
+    if ui["catalog_items"] != 6 or ui["experimental_default"]:
         raise ValueError("Packaged UI catalog/opt-in mismatch")
     dl_session = load_json(sorted((output / "dl_compatibility/recordings").glob("*/session.json"))[-1])
     if dl_session["summary"]["counts"].get("predicted") != 1 or dl_session["summary"]["error"]:
@@ -55,7 +55,7 @@ def main():
               "skipped": session["summary"]["counts"].get("skipped", 0),
               "three_classes_only": True, "ui_catalog_items": ui["catalog_items"],
               "experimental_default": ui["experimental_default"], "no_serial_opened": True,
-              "no_python_on_path": True, "dl_EXP0054_loaded_and_predicted": True,
+              "no_python_on_path": True, "dl_EXP0018_loaded_and_predicted": True,
               "session": str(session_path.relative_to(root))}
     (root / "docs/rig_extra_trees_package_smoke.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))

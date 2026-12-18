@@ -79,7 +79,7 @@ def main():
         from .signed_z_acquisition import capture
         capture(args,destination,device,profile,dataset,ports,setup)
         return
-    feature=load_json(root/'configs/model/selected/EXP0054.features.json')
+    feature=load_json(root/'configs/model/selected/EXP0018.features.json')
     specimen={'true_label':'Normal','specimen_id':f'{args.mount}_{args.state}',
         'mounting':f'{args.mount}: PCB edge clamped under KP08 M4 head; no through-hole fastening',
         'rpm':'unknown','load_motor':f'motor {args.state}; low PWM setting fixed from M02; numeric PWM/RPM unmeasured',
@@ -91,7 +91,7 @@ def main():
     session=Session(destination,device,feature,device['port'],mode='serial',model=None,
         experimental=False,specimen=specimen,signal_profile=profile,
         config_sources={'device':{'path':str(root/'configs/device/bd_binary_v2.json'),'sha256':digest(root/'configs/device/bd_binary_v2.json')},
-                        'feature':{'path':str(root/'configs/model/selected/EXP0054.features.json'),'sha256':digest(root/'configs/model/selected/EXP0054.features.json')}})
+                        'feature':{'path':str(root/'configs/model/selected/EXP0018.features.json'),'sha256':digest(root/'configs/model/selected/EXP0018.features.json')}})
     session.meta['automation']={'operator_confirmed_state':args.state,'duration_requested_s':args.seconds,
         'sensor_unchanged_confirmed_by_operator':True,'ports':ports,'baseline_path':setup['baseline_path']}
     if args.dataset:

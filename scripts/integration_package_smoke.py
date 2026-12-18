@@ -21,7 +21,7 @@ def main():
     run(["--integration-smoke",root/"docs/model_sensor_integration/ui_packaged","--data-root",work/"ui"])
     for stage in ("apply","restore"):run(["--settings-smoke",stage,"--data-root",work/"settings-smoke-isolated"])
     models=[];source=root/"build/model-sensor-compare/synthetic_transport.stream"
-    for item in (e for e in load_json(root/"configs/model/catalog.json")["models"] if e["id"].startswith("EXP")):
+    for item in (e for e in load_json(root/"configs/model/catalog.json")["models"] if e["input_type"] != "xyz_stats18"):
         data=work/item["id"];manifest=folder/"_internal/configs/model"/item["manifest"]
         run(["--analyze",source,"--device",folder/"_internal/configs/device/bd_binary_v2.json","--manifest",manifest,"--experimental","--data-root",data])
         session=sorted((data/"recordings").glob("*/session.json"))[-1];s=load_json(session)

@@ -24,7 +24,7 @@ def main():
  exec(compile(ast.Module(body=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in wanted],type_ignores=[]),"reviewed_preprocessing","exec"),ns)
  out=root/"docs/model_sensor_integration";out.mkdir(exist_ok=True,parents=True);rows=[]
  windows=[(np.sin(np.arange(1024)*.071)+.3*np.cos(np.arange(1024)**1.12*.11)+np.arange(1024)/900).astype(np.float32),(np.sin(np.arange(1024)*.31)*np.linspace(.1,1,1024)).astype(np.float32)]
- for entry in (e for e in load_json(root/"configs/model/catalog.json")["models"] if e["id"].startswith("EXP")):
+ for entry in (e for e in load_json(root/"configs/model/catalog.json")["models"] if e["input_type"] != "xyz_stats18"):
   start=time.perf_counter();path=root/"configs/model"/entry["manifest"];m=load_json(path);app=Inference(path);loaded=time.perf_counter()-start
   import yaml
   cfg=yaml.safe_load((path.parent/m["run_config"]).read_text());reference=models.build_model(dict(cfg,model=dict(cfg["model"],pretrained=False))).eval()

@@ -62,7 +62,7 @@ def compute():
             add('OR',key,signal,lo,lo,rms,warning[lo:lo+1024].any(),key,sha)
         assert sha==digest(path.read_bytes())
         orreports.append(dict(source=key,sha256=sha,candidate_windows=len(starts),faults=faults))
-    configpath=ROOT/'configs/model/selected/EXP0054.features.json'
+    configpath=ROOT/'configs/model/selected/EXP0018.features.json'
     config=json.loads(configpath.read_text()); transform=Features(config)
     selected=[]; tensors=[]; rawwindows=[]
     for label,pool in pools.items():

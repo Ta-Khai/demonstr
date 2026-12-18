@@ -15,7 +15,7 @@ def main():
     shutil.copytree(root/"docs/model_sensor_integration",folder/"docs/model_sensor_integration",dirs_exist_ok=True)
     shutil.copytree(root/"docs/schemas",folder/"docs/schemas",dirs_exist_ok=True)
     shutil.copy2(root/"README.md",folder/"README.md")
-    (folder/"WEIGHTS_README.txt").write_text("Rig Extra Trees v1 original joblib and hash-gated portable NumPy forest are bundled under _internal/checkpoints/rig_extra_trees_v1. The runtime never unpickles joblib. Five older DL checkpoint .pth files remain external: on another PC, put the complete selected_20261217 directory at BearingDiagnostics/weights/selected_20261217. Choose a catalog model and enable Experimental explicitly. Rig Extra Trees was evaluated only on one bearing per class at fixed low motor setting; motor OFF and new bearings/speeds are unvalidated.\n")
+    (folder/"WEIGHTS_README.txt").write_text("Rig Extra Trees v1 original joblib and hash-gated portable NumPy forest are bundled under _internal/checkpoints/rig_extra_trees_v1. The runtime never unpickles joblib. Four older DL checkpoint .pth files remain external: on another PC, put the complete selected_20261217 directory at BearingDiagnostics/weights/selected_20261217. Choose a catalog model and enable Experimental explicitly. Rig Extra Trees was evaluated only on one bearing per class at fixed low motor setting; motor OFF and new bearings/speeds are unvalidated.\n")
     assert not list(folder.rglob("*.pth"))
     archive=root/"dist"/f"BearingDiagnostics-{__version__}-runtime-win-x64.zip"
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED,compresslevel=5) as z:

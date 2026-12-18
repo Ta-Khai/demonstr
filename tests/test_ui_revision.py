@@ -207,7 +207,7 @@ def test_probability_bars_preserve_manifest_order_unit_fixture(tmp_path):
     view.close()
     w.close()
 
-def test_qc_alerts_remain_on_main_and_details_preserve_exact_window(tmp_path):
+def test_qc_alerts_live_in_details_and_preserve_exact_window(tmp_path):
     q, w = app_window(tmp_path)
     w.session = Session(tmp_path, w.device, w.feature, ROOT/"esp32_capture_921600.txt").start()
     assert w.session.done.wait(15)
@@ -215,7 +215,9 @@ def test_qc_alerts_remain_on_main_and_details_preserve_exact_window(tmp_path):
     w.session.counts["gap"] += 1
     w.poll()
     assert "Data gap detected" in w.notice.text()
+    assert not w.notice.isVisible()
     w.open_details()
+    assert w.notice.isVisible()
     assert '"t0_us"' in w.details_text.toPlainText()
     assert '"segment"' in w.details_text.toPlainText()
     assert '"processing_ms"' in w.details_text.toPlainText()
